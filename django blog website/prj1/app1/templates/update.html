@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/create.css' %}">
+</head>
+<body>
+
+
+    <form method="POST" enctype="multipart/form-data" class="form-container">
+    {% csrf_token %}
+
+    <h2 class="form-title">Update Post</h2>
+
+    <input type="text" name="title" value="{{ post.title }}" placeholder="Title" class="input-field">
+
+    <textarea name="content" class="input-field textarea">{{ post.content }}</textarea>
+
+    <input type="file" name="image" class="file-input">
+
+    <button type="submit" class="submit-btn">Save</button>
+</form>
+    
+</body>
+</html>

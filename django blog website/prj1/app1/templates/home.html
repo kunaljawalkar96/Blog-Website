@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <title>Document</title>
+</head>
+<body>
+    <h1 class="title">ContentHub</h1>
+
+    <button id="logout" type="submit"><a style="color: white; font-size: 16px; text-decoration: none;" href="{% url 'user_logout' %}">Logout</a>
+    </button>
+
+<form method="GET" action="{% url 'search' %}">
+    <input id="search" type="text" name="search" placeholder="Search blogs here...." value="{{ request.GET.search }}">
+    <button id="btn" type="submit">Search</a></button>
+</form>
+
+<a href="{% url 'create' %}" class="add-btn">Add Post</a>
+
+<div class="container">
+{% for post in posts %}
+    <div class="card">
+        <h2>{{ post.title }}</h2>
+
+        {% if post.image %}
+            <img src="{{ post.image.url }}" class="post-img">
+        {% else %}
+            <p class="no-img">No Image</p>
+        {% endif %}
+
+        <p>{{ post.content|truncatewords:20 }}</p>
+
+        <div class="actions">
+            <a href="{% url 'details' post.id %}">Read More</a>
+            <a href="{% url 'update' post.id %}">Edit</a>
+            <a href="{% url 'delete' post.id %}">Delete</a>
+        </div>
+    </div>
+{% endfor %}
+</div>
+    
+</body>
+</html>
